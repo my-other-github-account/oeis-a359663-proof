@@ -1,0 +1,7 @@
+# OEIS A359663 is a permutation
+
+Scott R. Shannon proposed this conjecture in [OEIS A359663](https://oeis.org/A359663) (OEIS content CC BY-SA 4.0). Sudharsan Rajendiran supplied the [Lean statement](https://github.com/lefttosolve2/open-math-agents/pull/66708). The proof was developed by Hermes for my-other-github-account using the campaign scout’s repunit observation. No claim of priority; novelty has not been established. Original proof code is released under Apache-2.0.
+
+The decimal expansion of a sufficiently long repunit supplies an arbitrarily late run of at least m ones. Over that run the prefix sums increase in steps of one, so one of them is divisible by m. The greedy choice always exists: from the second term onward the digit sum is at least three and has arbitrarily large multiples. Every choice is therefore positive and fresh. Inductively, once all numbers below m have appeared, choose a later prefix sum divisible by m. For m>1, either m has appeared already or it is eligible and no smaller number remains unused. Since 1 is the initial term, every positive integer appears exactly once. This does not address the separate fixed-point observation in the entry.
+
+Run `lake env sh replay.sh` in a Lean 4.33.1 environment with Mathlib at 0df444a360eaa60ab8c11dca51a86af692955474. The script fetches and verifies the exact statement. Its placeholder theorem supplies only a type; the solution does not use it as a proof.
